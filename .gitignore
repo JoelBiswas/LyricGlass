@@ -1,0 +1,14 @@
+# macOS metadata at any depth
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+
+# Local builds and signing output
+.build/
+*.app/
+*.dSYM/
+.lyricglass-build.*/
+DerivedData/
+xcuserdata/
+*.xcuserstate

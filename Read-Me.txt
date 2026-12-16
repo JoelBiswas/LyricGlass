@@ -1,0 +1,222 @@
+LyricGlass 0.1.0
+
+Open LyricGlass.app on an Apple silicon Mac running macOS 13 or newer.
+Play a track in the Apple Music app, the Spotify app, or YouTube Music
+(https://music.youtube.com/) in Zen, Safari, Chrome, Brave, or Edge.
+
+Zen setup
+1. Open LyricGlass.app and leave the app running.
+2. In Zen, go to about:debugging#/runtime/this-firefox.
+3. Click Load Temporary Add-on and select Zen-Extension/manifest.json
+   from the unzipped download.
+4. Open or refresh YouTube Music in Zen and play a song.
+
+The Zen extension is unsigned. Zen removes it on restart, so reload it
+from about:debugging when you restart the browser. The extension sends
+playback data including the artwork URL only to 127.0.0.1:39427 on your Mac. It needs no macOS
+Automation permission or JavaScript from Apple Events setting.
+
+Other browser setup
+• Chrome, Brave, Edge: In the macOS menu bar, open View → Developer
+  and enable Allow JavaScript from Apple Events.
+• Safari: In Safari → Settings → Advanced, enable Show features for
+  web developers. In the Develop menu, enable Allow JavaScript from
+  Apple Events.
+• When asked, allow LyricGlass to control your browser or music app.
+  To restore a denied permission, open System Settings → Privacy &
+  Security → Automation. After changing a setting, click Retry or
+  reopen LyricGlass.
+
+LyricGlass can detect YouTube Music in a background tab. Browser detection is limited to YouTube Music. The browser
+probe reads playback state and song details on music.youtube.com only.
+Song title, artist, available album, and duration are sent to LRCLIB
+(https://lrclib.net) to match lyrics. Internet access is required.
+
+Timed lyrics open in the animated lyric-video view. Punctuation, likely
+clause boundaries, and larger gaps between available word timestamps
+can split a line into shorter phrases. A line with no clear break is
+shown whole. With line timestamps only, the timing of cuts within the
+line is estimated. Use the timer button to move the lyrics earlier or later.
+
+Sustained phrases can get a second impact on their ending words without
+cutting the text. That accent uses word timing when available and an
+estimate otherwise. The background draws three layers from 50 patterns. Each phrase
+transition, mid-phrase accent, or enabled bass hit chooses three new
+patterns and changes each layer's direction, speed, and relative size.
+The outgoing patterns crossfade into the new set. macOS Reduce Motion tones
+down the shake and background motion. Click the play icon in the window
+header to see the animation and mid-phrase hit without playing a song.
+
+Click the waveform button to enable additional real-time bass shake on macOS 14.2
+or later and allow system audio recording if prompted. The app analyzes
+the Mac’s playback mix in memory, so other audible apps can also trigger
+shake. Audio samples are neither saved nor transmitted.
+Use the list button
+to switch to scrolling lyrics. Effects are enabled automatically. The stage also follows macOS Reduce Motion. Plain lyrics also get estimated cuts. Click the pin to keep
+the window above other windows.
+
+With the Xcode Command Line Tools installed, run ./build.sh from the
+Source folder to build for your Mac’s architecture. The script signs and verifies the build
+before replacing LyricGlass.app in the project folder. Reopen the app to use it.
+
+Visual effects settings
+
+Open LyricGlass → Settings (Command–Comma), or use the sliders button
+in the window header on macOS 14 or later. Each slider applies to both
+phrase entrances and mid-phrase hits. Set an effect to 0% to disable it
+or push it up to 200%. Max Out sets all sliders to 200%, and
+Reset restores the slider defaults. Settings save automatically.
+Randomize intensity on each hit is on by default. It picks a separate
+value per effect within 12% of the slider setting, capped at 200%, and
+keeps that value steady for the entire hit. A 0% effect stays disabled.
+Switch randomization off to use the slider values directly. Click the play icon
+to see changes immediately without starting a song.
+
+The occasional rewind glitch nudges the lyric and briefly rolls back the
+background layers without interrupting their motion. Mid-line lightning
+has its own intensity slider. The stage edges glow in the current
+background color. Reduce Motion suppresses the glitch and
+lightning and keep the edge glow steady.
+
+Letters groups 36 sliders under shape and spacing, color and
+texture, and motion. Character styles are picked per phrase. Stage
+Effects controls ink bleed, datamosh smear, prism shards, magnetic
+scramble, beat-synced silhouettes, and spectrum rails. Preview uses
+simulated frequency levels. Click the waveform button during playback
+to drive the rails and individual characters with live system audio.
+
+Click the cyan arrows to enter full screen. The header hides and a circular exit button appears in the upper-right corner. The waveform button enables live audio analysis.
+
+A glowing white line at the bottom grows with song progress.
+In video mode the next available lyric line appears above the line and moves with the beat. Toggle Show next lyric line in Settings (Command–Comma).
+
+In Settings (Command–Comma), choose Hype for the original defaults, Calm for softer movement, Cinematic for depth and silhouettes, Glitch for distortion, Bass Drop for beat accents, or Minimal for a quiet background. Editing a slider updates Custom. Switch back to Custom to recall your last mix. Reset selects Hype.
+
+Instrumentals flagged by LRCLIB or labeled (Instrumental) in the title show a central spectrum ring. Click the top waveform button on macOS 14.2 or later for real audio response. Without capture the ring uses ambient motion. When no lyrics are available, the same ring appears. Use the circular arrow to retry. In fullscreen the waveform control is beside Exit.
+Settings > Side visualizers toggles the spectrum rails independently of the center. Only Minimal and Acoustic leave the sides off by default.
+
+Version 1.22 • Presets and colors
+Open Settings with Command–Comma. The preset menu includes six additional styles.
+Sad Songs uses cool blues, trailing echoes and slow movement.
+Dream Pop uses pastel light, floating letters and waves.
+Synthwave uses neon outlines, cyan and magenta with spectrum rails.
+Inferno combines ember colors with forceful impacts, lightning and particles.
+Acoustic uses warm earth tones with restrained handwritten texture.
+Noir uses grayscale silhouettes, shadows and distressed lettering.
+
+Choose Colors to edit the background and accent palette. Click a swatch to edit it.
+Keep one color for a constant look or add up to ten. Use album cover colors
+overrides this palette while a cover is available. Keep these colors copies
+the detected colors to the manual palette and stops automatic matching.
+Artwork comes from Music or a provider image URL for Spotify and YouTube
+Music. Cover downloads happen only with matching on. If unavailable the
+selected palette stays in use. Reload the included Zen extension v1.6 and
+refresh YouTube Music to enable cover matching in Zen.
+
+Save as New stores a named copy of your effects, motion, fallback palette,
+album matching preference, side visualizers, next-line and randomization
+settings on this Mac. Select it under My Presets. Edits move to Custom,
+preserving the saved copy. Use the trash button to remove a selected save.
+Audio capture, timing offset and window controls stay independent of presets.
+
+Version 1.23 • Power usage
+In Settings (Command–Comma), Automatic targets 30 fps on battery, 60 on
+external power and 24 in macOS Low Power Mode. Battery Saver targets 24 fps
+on either power source. Smooth targets 60 fps. These limits apply to the
+visual stage and preview across all presets. Timing follows the song clock.
+
+Minimizing or fully covering the window pauses animation, player polling
+and live audio analysis. Playback in your music app continues independently.
+Live audio analysis also rests after three seconds of paused playback and
+during simulated preview. If enabled, analysis resumes with visible playback.
+The waveform button remembers your choice for this session.
+
+Reload the included Zen extension v1.6 and refresh YouTube Music for fewer
+background updates. Play, pause and seek events still send immediately.
+
+Version 1.25 • Theme shortcuts
+The cyan shuffle button in the bottom right chooses a different built-in preset.
+Eight new themes bring the total to 20. Default side visualizer strengths
+are Calm 15%, Sad Songs 20%, Lo-Fi 30%, Noir 35%, Hype and Starlight 45%,
+Dream Pop 50%, Cinematic 60%, Midnight R&B 80%, Tropical 90%, Glitch 95%,
+Synthwave 110%, Disco 120%, Punk 135%, Inferno 145%, Drum & Bass 165%,
+Bass Drop 180% and Phonk 195%. Minimal and Acoustic start at zero.
+Enable the waveform button for live levels or use Effects Preview to see
+simulated audio. Change the intensity under Settings > Stage > Spectrum rails.
+
+Version 1.26 • Settings
+Use Command–Comma to open Settings. Click a category or press Q and E
+to move between General, Visual, Letters, Stage and Colors. Hover over
+a setting for its description. Play Preview runs a short sample using
+the current mix. It stops automatically after 3.6 seconds.
+General contains the playback toggles, motion and power controls.
+Choose a preset at bottom left. Reset, Max Out and Save as New stay
+available across categories. Press Esc to return to the player.
+
+Version 1.27 • Generate a mix for the current song
+Click the lavender wand to generate all 55 effect levels, motion, intensity
+randomization and a palette. Shuffle still picks a built-in preset.
+The wand runs once per click. It leaves power mode, live capture, next-line
+visibility, timing and cover matching alone. If album colors are on, the
+cover overrides the generated palette while artwork is available.
+See Settings > General > Magic wand for the active result. Use Save as New
+to keep it. Switching to Custom restores your last manual mix. As with a
+preset, editing the result updates Custom.
+
+Online song data is enabled by default. Clicking the wand can send title
+and artist to Apple's iTunes Search API for genre. For Spotify tracks with
+a valid ID it also queries ReccoBeats using the track ID for tempo, valence,
+energy, danceability and other available audio features. No audio or lyrics
+are uploaded by the wand. Disable Online song data in General to skip these
+lookups. Existing lyric and artwork requests are independent.
+
+Apple Music can also supply genre and BPM locally. With system audio enabled,
+the app measures recent frequency levels, onset rhythm and bass activity.
+For YouTube Music in Zen, play 6–18 seconds of a clear beat before clicking.
+Other system sounds may affect the result. Lyrics are analyzed on this Mac
+for sentiment and vocal density. Values marked ≈ are estimates. Valence is
+a rough measure of how positive a track sounds. Lyrics and music can disagree.
+Tempo may read at half or double speed. With sparse data, try again later.
+
+
+Version 1.28 • Lyric timing
+When a direct lookup has no usable timestamps, LyricGlass checks for a matching
+timed release. If only text is available it estimates line starts from song
+duration, word weights and stanza breaks. Long instrumental sections can throw
+these estimates off. Use the list button to switch back to the video.
+
+Open the timer menu to see the source and adjust this recording in 50 or 500 ms
+steps. All Songs controls the separate global display lead. In list view,
+double-click a line as it starts to mark it. On estimated tracks, mark several
+lines spaced through the song to stretch the timing in between.
+
+On macOS 14.2 or newer, Learn from English Vocals enables system audio capture
+and asks for speech permission. It needs on-device US English recognition.
+It listens to the entire system mix while lyrics play, so close other audio.
+It uses more power. Stop Learning leaves bass capture on. Turn off the waveform
+to stop both. Learning is off each time you launch. Audio and transcripts
+are not saved or sent to a server. Only timing corrections and offsets are
+stored locally under a hash of the recording and lyric version.
+
+A unique four-word opening can correct a line. Several agreeing matches can
+shift a timestamped song. Recognition takes time and singing or heavy backing
+tracks may produce few or inaccurate matches. Earlier lines benefit on replay.
+Reset This Recording clears its corrections. Stop Learning first to prevent
+new matches.
+
+Version 1.29 • Closing Settings no longer suspends the visible lyric window.
+
+Version 0.1.0 • Playback timing
+Timestamped songs use the 1.27 phrase calculation. Saved speech matches are
+ignored unless Learn from English Vocals is enabled. Manual edits still apply.
+The timer menu lets you reset the current song and the global lead separately.
+
+Animation Compensation adjusts the default 120 ms lead by −45 to +25 ms at
+full motion and normal speed depending on the entrance. Turn it off to compare
+with the fixed lead. These are estimates. Timing Diagnostics in Video displays
+the player position, sample delay, last prediction error, total lead, current
+cue time and entrance adjustment. Positive lead shows lyrics earlier. Clock
+error compares player samples to predictions and cannot measure actual vocals.
+
+For Zen, reload the included 1.7 extension in about:debugging and refresh
+YouTube Music. Older extensions still work without sample timestamps.
